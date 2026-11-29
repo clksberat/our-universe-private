@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080817">
+<title>OUR UNIVERSE ✦</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:radial-gradient(ellipse at top,#24204a,#090916 65%);
+  color:white;
+  font-family:Georgia,serif;
+  overflow-x:hidden;
+}
+.stars{
+  position:fixed;inset:0;pointer-events:none;
+  background-image:
+  radial-gradient(white 1px,transparent 1px),
+  radial-gradient(#aaaaff 1px,transparent 1px);
+  background-size:75px 75px,110px 110px;
+  background-position:0 0,35px 40px;
+  opacity:.45;
+}
+main{position:relative;max-width:850px;margin:auto;padding:35px 20px}
+header{text-align:center;padding:65px 10px 35px}
+.logo{font-size:13px;letter-spacing:7px;color:#c5b5ff}
+h1{font-size:clamp(38px,9vw,68px);margin:25px 0 15px}
+.subtitle{color:#c7c0dc;font-size:16px;line-height:1.7}
+.heart{color:#ff91bd}
+.panel{
+  background:#ffffff0b;border:1px solid #ffffff20;
+  border-radius:22px;padding:25px;margin:20px 0;
+  backdrop-filter:blur(12px);
+}
+h2{font-size:23px;margin-bottom:12px}
+p{color:#c8c3d9;line-height:1.7}
+input{
+  display:block;width:100%;margin:12px 0;padding:15px;
+  border-radius:12px;border:1px solid #ffffff30;
+  background:#111126;color:white;font-size:16px;
+}
+button{
+  width:100%;padding:15px;border:0;border-radius:12px;
+  background:linear-gradient(100deg,#a18aff,#ec91c4);
+  color:#160e29;font-weight:bold;font-size:16px;
+  margin-top:10px;cursor:pointer;
+}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+nav button{font-size:13px;padding:14px 5px}
+.hidden{display:none}
+footer{text-align:center;color:#8e87a9;padding:30px;font-size:13px}
+#status{margin-top:12px;color:#ffb6d2}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main>
+<header>
+  <div class="logo">TWO HEARTS · ONE UNIVERSE</div>
+  <h1>OUR <span class="heart">UNIVERSE</span></h1>
+  <p class="subtitle">İki ayrı hayat, tek bir evren.<br>En güzel hikâyemiz henüz bitmedi. ✦</p>
+</header>
+
+<section class="panel" id="login">
+  <h2>Evrenimize hoş geldin ♡</h2>
+  <p>Özel alanınıza giriş yapın.</p>
+  <input id="email" type="email" placeholder="E-posta adresin">
+  <input id="password" type="password" placeholder="Şifren">
+  <button onclick="loginUser()">Evrenimize gir ✦</button>
+  <p id="status"></p>
+</section>
+
+<section id="universe" class="hidden">
+  <div class="panel">
+    <h2>Bizim Evrenimiz 🌌</h2>
+    <p>Burası yalnızca ikinizin ortak dünyası.</p>
+  </div>
+  <nav>
+    <button onclick="showPage('memories')">♡ Anılarımız</button>
+    <button onclick="showPage('future')">✉ Gelecekten mesaj</button>
+    <button onclick="showPage('cinema')">🎬 Sinemamız</button>
+  </nav>
+  <section class="panel" id="content"></section>
+  <button onclick="logoutUser()">Çıkış yap</button>
+</section>
+
+<footer>MADE WITH LOVE · OUR UNIVERSE ♡</footer>
+</main>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'SUPABASE_URL_BURAYA';
+const SUPABASE_ANON_KEY = 'SUPABASE_ANON_KEY_BURAYA';
+
+const supabase = createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+window.loginUser = async function(){
+  const email=document.getElementById('email').value;
+  const password=document.getElementById('password').value;
+  const status=document.getElementById('status');
+  status.textContent='Giriş yapılıyor...';
+
+  const {error}=await supabase.auth.signInWithPassword({email,password});
+
+  if(error){status.textContent=error.message;return;}
+
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('universe').classList.remove('hidden');
+  showPage('memories');
+};
+
+window.logoutUser = async function(){
+  await supabase.auth.signOut();
+  location.reload();
+};
+
+window.showPage = function(page){
+  const content=document.getElementById('content');
+  const pages={
+    memories:'<h2>♡ Anılarımız</h2><p>En güzel anılarımız burada birikecek.</p>',
+    future:'<h2>✉ Gelecekten Mesaj</h2><p>Gelecekte açılacak mektuplarımız burada olacak.</p>',
+    cinema:'<h2>🎬 Bizim Sinemamız</h2><p>Birlikte izleyeceğimiz filmler burada olacak.</p>'
+  };
+  content.innerHTML=pages[page];
+};
+</script>
+</body>
+</html>
